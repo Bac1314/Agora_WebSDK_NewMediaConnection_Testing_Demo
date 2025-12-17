@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Video Call App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+  <!-- Global Status Bar (always visible at top) -->
+  <div id="global-status-bar" class="global-status-bar">
+    <div class="global-status-content">
+      <div id="signaling-indicator-global" class="status-indicator-global">
+        <span class="status-dot-global disconnected"></span>
+        <span class="status-label-global">Signaling:</span>
+        <span id="signaling-text-global">Not connected</span>
+      </div>
+      <div id="media-indicator-global" class="status-indicator-global">
+        <span class="status-dot-global disconnected"></span>
+        <span class="status-label-global">Media:</span>
+        <span id="media-text-global">Not connected</span>
+      </div>
+      <div id="proxy-indicator-global" class="status-indicator-global">
+        <span class="status-dot-global disconnected"></span>
+        <span class="status-label-global">Proxy:</span>
+        <span id="proxy-text-global">False</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Landing Page -->
+  <div id="landing-page" class="landing-container">
+    <div class="landing-content">
+      <div class="logo-container">
+        <div class="animated-logo">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="40" r="35" stroke="#6366f1" stroke-width="3" fill="none" class="logo-circle"/>
+            <circle cx="40" cy="40" r="15" fill="#6366f1" class="logo-center"/>
+            <circle cx="25" cy="30" r="6" fill="#8b5cf6" class="logo-dot-1"/>
+            <circle cx="55" cy="30" r="6" fill="#8b5cf6" class="logo-dot-2"/>
+            <circle cx="40" cy="60" r="6" fill="#8b5cf6" class="logo-dot-3"/>
+          </svg>
+        </div>
+      </div>
+      
+      <h1 class="landing-title">Agora Connectivity Testing</h1>
+      <p class="landing-subtitle">Testing Agora New Media Connectivity Strategy</p>
+      
+      <div class="join-form-container">
+        <form id="join-form" class="modern-form">
+          <div class="input-group">
+            <input id="channel" type="text" placeholder="Enter channel name" required class="modern-input">
+            <button id="join" type="submit" class="join-button">
+              <span>Join Channel</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Call Page -->
+  <div id="video-page" class="video-container" style="display: none;">
+    <div class="video-header">
+      <div class="channel-info">
+        <h2 id="channel-name" class="channel-title"></h2>
+        <p class="participants-count">Connecting...</p>
+      </div>
+      <div class="header-controls">
+        <div id="network-quality" class="network-indicator">
+          <div class="quality-bars">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+          </div>
+          <span class="quality-text">Checking...</span>
+        </div>
+        <button id="leave" type="button" class="leave-button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+          </svg>
+          Leave
+        </button>
+      </div>
+    </div>
+    
+    <div class="video-grid">
+      <div class="local-video-container">
+        <div id="local-player" class="video-player local-player"></div>
+        <p id="local-player-name" class="player-label">You</p>
+      </div>
+      
+      <div id="remote-playerlist" class="remote-videos"></div>
+    </div>
+  </div>
+
+  <script src="./vendor/jquery-3.4.1.min.js"></script>
+  <script src="./AgoraRTC_N-4.24.2.js"></script>
+  <script src="./index.js"></script>
+</body>
+</html>

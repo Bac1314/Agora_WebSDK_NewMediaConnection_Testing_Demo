@@ -1,0 +1,25 @@
+{
+  "name": "Agora-Web-SDK-4.24.2-Demo",
+  "version": "1.0.0",
+  "description": "Agora Web SDK 4.24.2 for testing signaling and media connections",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "build": "echo 'No build step required for vanilla JS frontend'",
+    "test": "echo 'No tests specified'"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  },
+  "keywords": [
+    "agora"
+  ],
+  "author": "Bac Cheng Huang",
+  "license": "MIT"
+}

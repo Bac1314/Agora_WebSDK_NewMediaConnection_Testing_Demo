@@ -40,28 +40,25 @@ This demo tests the critical distinction between **signaling connection** (joini
    cd Agora_Web_SDK_FULL_4242_withEnvironment_NoToken
    ```
 
-2. **Start the backend server**
+   ### 2. Install Dependencies
    ```bash
-   cd backend
    npm install
-   npm start
    ```
 
-3. **Serve the frontend**
+   ### 3. Environment Setup
+   Create a `.env` file in the root directory using the cascaded model configuration:
    ```bash
-   # Option 1: Python
-   python -m http.server 8000
+   cp .env.example .env
+   ```
    
-   # Option 2: Node.js
-   npx serve .
-   
-   # Option 3: PHP
-   php -S localhost:8000
+3. **Start the service**
+   ```bash
+   npm run dev
    ```
 
 4. **Open the demo**
    ```
-   http://localhost:8000
+   http://localhost:3000
    ```
 
 ## 🧪 Testing Scenarios
